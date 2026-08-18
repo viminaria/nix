@@ -55,6 +55,7 @@
       fastfetch
       rocmPackages.rocm-smi
       opentabletdriver
+      anki
     ];
   };
 
