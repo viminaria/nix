@@ -105,7 +105,7 @@
     fluxcd
     nwg-look
     uv
-    python
+    python3
     rustup
   ];
   
