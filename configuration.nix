@@ -104,6 +104,9 @@
     talosctl
     fluxcd
     nwg-look
+    uv
+    python
+    rustup
   ];
   
   # SERVICES
