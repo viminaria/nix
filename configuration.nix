@@ -56,6 +56,7 @@
       rocmPackages.rocm-smi
       opentabletdriver
       anki
+      starship
     ];
   };
 
