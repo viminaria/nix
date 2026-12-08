@@ -8,13 +8,26 @@
 
   boot.initrd.availableKernelModules = [ "nvme" "xhci_pci" "ahci" "usbhid" ];
   boot.initrd.kernelModules = [ ];
-  boot.kernelModules = [ "kvm-amd" ];
+  boot.kernelModules = [ "kvm-amd" "uinput" "l4l2loopback" ];
   boot.extraModulePackages = [ ];
-
+  
   nixpkgs.config.rocmSupport = true;
+  hardware.amdgpu.opencl.enable = true;
   hardware.amdgpu.overdrive.enable = true;
 
+  hardware.keyboard.qmk.enable = true;
   hardware.opentabletdriver.enable = true;
+  hardware.opentabletdriver.daemon.enable = true;
+  services.hardware.openrgb.enable = true;
+  hardware.uinput.enable = true;
+  hardware.logitech.wireless.enable = true;
+  hardware.bluetooth.settings = {
+    General = {
+      ControllerMode = "bredr";
+      Experimental = true;
+
+    };
+  };
 
   fileSystems."/" =
     { device = "/dev/disk/by-uuid/7b0fdd9e-ba6c-4f51-8fdb-721fe12ba357";
@@ -39,7 +52,12 @@
       options = [ "fmask=0077" "dmask=0077" ];
     };
 
-  swapDevices = [ ];
+  swapDevices = [ {
+    device = "/var/lib/swapfile";
+    size = 16*1024;
+  } ];
+
+  zramSwap.enable = true;
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
   hardware.cpu.amd.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
